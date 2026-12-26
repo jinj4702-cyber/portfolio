@@ -10,6 +10,7 @@
   const fmt = n => String(n).padStart(2, '0');
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
   const pages = $('pages'), drawer = $('drawer'), viewer = $('viewer');
+  const header = document.querySelector('.top');
   const stage = $('stage'), slide = $('slide'), large = $('large');
   const sheets = [], buttons = [], queue = new Map();
   let key, book, total, current = 1, raf = 0, observer;
@@ -73,7 +74,29 @@
     updatePosition();
   }
 
+  let lastScrollY = Math.max(0, window.scrollY);
+  let revealTimer;
+  function revealHeader() {
+    clearTimeout(revealTimer);
+    header.classList.remove('scrolling-down');
+  }
+  function trackHeader() {
+    const y = Math.max(0, window.scrollY);
+    if (y === lastScrollY) return;
+    if (y > lastScrollY && !drawer.open && !viewer.open) {
+      header.classList.add('scrolling-down');
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(revealHeader, 200);
+    } else {
+      revealHeader();
+    }
+    lastScrollY = y;
+  }
+  header.addEventListener('focusin', revealHeader);
+  window.addEventListener('pageshow', revealHeader);
+
   function openDialog(dialog) {
+    revealHeader();
     document.documentElement.classList.add('modal');
     dialog.showModal();
   }
@@ -98,7 +121,10 @@
     loadSheet(sheet);
     if (focus) sheet.btn.focus({preventScroll:true});
     window.scrollTo({top: window.scrollY + sheet.node.getBoundingClientRect().top -
-      document.querySelector('.top').offsetHeight, behavior: 'instant'});
+      header.offsetHeight, behavior: 'instant'});
+    // Jumping from the table of contents should leave the controls visible.
+    lastScrollY = Math.max(0, window.scrollY);
+    revealHeader();
     updatePosition();
   }
   function jumpButton(container, c, label) {
@@ -118,10 +144,6 @@
     };
     $('magnifier').onclick = () => showPage(current);
     book.chapters.forEach((c, index) => {
-      if (c.first > 1 && c.kind !== 'contact') {
-        if (index === 3) $('quick').append(el('span', 'divider'));
-        jumpButton($('quick'), c, c.label);
-      }
       if (c.kind === 'intro') {
         jumpButton($('intro'), c, c.label);
         return;
@@ -241,7 +263,8 @@
   }
   function updatePosition() {
     if (!sheets.length || $('portfolio').hidden || viewer.open || drawer.open) return;
-    const top = document.querySelector('.top').getBoundingClientRect().bottom;
+    // Use the untransformed height so the page number stays stable as the bar moves.
+    const top = header.offsetHeight;
     const deck = pages.getBoundingClientRect(), h = deck.height / total;
     const pos = (top - deck.top) / h;
     const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -265,6 +288,7 @@
     }
   }
   window.addEventListener('scroll', () => {
+    trackHeader();
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; updatePosition(); });
   }, {passive:true});
 

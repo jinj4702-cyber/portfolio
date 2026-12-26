@@ -34,17 +34,13 @@ svg { width: 21px; height: 21px; stroke-width: 1.65; stroke: currentColor; fill:
 #retry { margin-top: 8px }
 #portfolio { padding-top: calc(var(--bar) + var(--safe)) }
 .top { position: fixed; top: 0; inset-inline: 0; padding-top: var(--safe); background: rgba(0,0,0,.965); z-index: 3 }
+.top.scrolling-down { transform: translateY(-100%); pointer-events: none }
 .bar, footer { max-width: 1920px; margin-inline: auto; padding-inline: max(var(--inset), env(safe-area-inset-left)) max(var(--inset), env(safe-area-inset-right)); display: flex; align-items: center; justify-content: space-between }
 .bar { height: var(--bar); white-space: nowrap }
 .rail { position: absolute; bottom: 0; width: 100%; height: 1px; background: #262628 }
 #progress { width: 100%; height: 100%; background: linear-gradient(95deg, #ffca87, #e35492); transform-origin: 0 50%; transform: scaleX(.03125) }
-.signature, #contents, .actions, .count, #quick { display: flex; align-items: center }
+.signature, #contents, .actions, .count { display: flex; align-items: center }
 .signature { gap: 10px; font-weight: 720; font-size: 1.125rem; letter-spacing: -.045em; min-height: 44px }
-#quick { gap: clamp(18px, 2.1vw, 38px); font-size: .9rem; letter-spacing: -.018em }
-#quick button { color: #bcbcc2; font-weight: 500; line-height: var(--bar); position: relative }
-#quick button[aria-current] { color: #fff }
-#quick button[aria-current]::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent) }
-#quick .divider { width: 1px; height: 14px; background: #404043; margin-inline: -.3vw }
 .actions { gap: 7px }
 .count, .page-range, #ratio { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" }
 .count { gap: 8px; font-size: .875rem; color: var(--muted); margin-right: 6px; font-weight: 450; letter-spacing: .012em }
@@ -104,17 +100,15 @@ dialog::backdrop { background: #000a }
 #reset::before { content: ""; position: absolute; left: -7px; background: #3c3c40; width: 1px; height: 18px }
 @media (hover:hover) {
   .icon-button:not(:disabled):hover { background: #ffffff1a }
-  #quick button:hover, footer a:hover { color: #fff }
+  footer a:hover { color: #fff }
   #contents:hover, #chapters button:hover, footer button:hover, .tools > button:not(:disabled):hover { color: var(--accent) }
   .spot:hover { outline: 2px solid #fb756f; background: #ff716912 }
 }
 @media (max-width: 1160px) {
   :root { --bar: 60px }
-  #quick { gap: 16px; font-size: .875rem }
   .actions { gap: 4px }
 }
 @media (max-width: 1020px) {
-  #quick { display: none }
   .actions { gap: 10px }
 }
 @media (max-width: 620px) {
@@ -152,6 +146,7 @@ dialog::backdrop { background: #000a }
   #projects button { padding-block: 9px }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .top { transition: transform .16s ease-out }
   #drawer[open] { animation: enter .18s ease-out }
   @keyframes enter { from { transform: translateX(10%); opacity: .5 } }
 }
