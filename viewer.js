@@ -65,7 +65,6 @@
     }
     total = book.pages.length;
     document.title = book.title;
-    $('owner').textContent = book.name;
     $('mail').textContent = book.mail;
     $('mail').href = 'mailto:' + book.mail;
     setupNavigation();
