@@ -66,7 +66,7 @@ svg { width: 21px; height: 21px; stroke-width: 1.65; stroke: currentColor; fill:
 .sheet img.ready { opacity: 1 }
 .retry-page { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 2 }
 .spot { display: block; position: absolute; border-radius: 5px; z-index: 1; cursor: pointer; min-height: min(5vw, 30px); outline-offset: 4px }
-.spot:not(.index-link):focus-visible { outline: 2px solid #ec5e63; background: rgba(234,93,99,.09) }
+.spot:not(.index-link, .live-link):focus-visible { outline: 2px solid #ec5e63; background: rgba(234,93,99,.09) }
 .index-link:focus-visible { outline: none }
 .thumbnail-outline {
   position: absolute;
@@ -76,6 +76,12 @@ svg { width: 21px; height: 21px; stroke-width: 1.65; stroke: currentColor; fill:
   visibility: hidden;
 }
 .index-link:focus-visible .thumbnail-outline { visibility: visible }
+.live-link { min-height: 0 }
+.live-link:focus-visible { outline: 2px solid #111; outline-offset: 0 }
+.link-arrow { position: absolute; pointer-events: none; stroke: none; fill: #000 }
+.sheet-open:has(img:not(.ready)) ~ .live-link, #large:not([src]) + #view-links .live-link { visibility: hidden }
+/* Extend the touch target without distorting the icon on small screens. */
+.live-link::before { content: ""; position: absolute; inset: 50% 0 auto; height: 32px; transform: translateY(-50%) }
 footer { gap: 10px; padding-block: 24px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem }
 footer button, footer a { display: inline-flex; align-items: center; min-height: 44px }
 footer button { color: #fff; font-weight: 600 }
@@ -120,8 +126,16 @@ dialog::backdrop { background: #000a }
   #magnifier:hover, #drawer [data-close]:hover { color: #fff }
   footer a:hover { color: #fff }
   #contents:hover, #chapters button:hover, footer button:hover, .tools > button:not(:disabled):hover { color: var(--accent) }
-  .spot:not(.index-link):hover { outline: 2px solid #fb756f; background: #ff716912 }
+  .spot:not(.index-link, .live-link):hover { outline: 2px solid #fb756f; background: #ff716912 }
   .index-link:hover .thumbnail-outline { visibility: visible }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .live-link:hover .link-arrow { animation: arrow-nudge .64s cubic-bezier(.32, 0, .35, 1) }
+  @keyframes arrow-nudge {
+    0%, 46%, 100% { transform: translate(0, 0) }
+    21% { transform: translate(20%, -20%) }
+    68% { transform: translate(15%, -15%) }
+  }
 }
 @media (max-width: 1160px) {
   :root { --bar: 60px }

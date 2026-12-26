@@ -9,8 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="site.css?v=4">
-  <script src="viewer.js?v=4" defer></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script src="viewer.js?v=5" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -21,6 +21,11 @@
     <symbol id="minus" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
     <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><rect x="7.5" y="9" width="9" height="6" rx=".5"/></symbol>
   </svg>
+  <template id="arrow-template">
+    <svg class="link-arrow" viewBox="0 0 17.54 17.54" aria-hidden="true">
+      <path d="M17.54 16.257V0H1.283v3.612H11.38L0 14.974l2.565 2.566L13.927 6.159v10.098Z"/>
+    </svg>
+  </template>
 
   <section id="gate" role="status" aria-live="polite">
     <img src="icon.svg" alt="" width="40" height="40">

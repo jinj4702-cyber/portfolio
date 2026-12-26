@@ -20,7 +20,8 @@
 
   // The fragment stays in the browser. Only encrypted bytes cross the network.
   async function read(name) {
-    const version = name === 'catalog.bin' || name.startsWith('32-') ? '?v=4' : '';
+    const version = name === 'catalog.bin' || name.startsWith('30-') ? '?v=5' :
+      name.startsWith('32-') ? '?v=4' : '';
     const response = await fetch('media/' + name + version, {
       credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', redirect: 'error'
     });
@@ -168,19 +169,22 @@
       const link = el(item.to ? 'button' : 'a','spot');
       const [x,y,x2,y2] = item.box;
       link.setAttribute('aria-label', item.label);
-      if (item.imageBox) {
-        // Keep the entire card clickable, but frame just the artwork.
-        const [left, top, right, bottom] = item.imageBox;
-        const frame = el('span', 'thumbnail-outline');
-        frame.setAttribute('aria-hidden', 'true');
-        Object.assign(frame.style, {
+      const detailBox = item.imageBox || item.arrowBox;
+      if (detailBox) {
+        // Align the moving icon or frame to the artwork inside a larger, fixed hit area.
+        const [left, top, right, bottom] = detailBox;
+        const detail = item.arrowBox
+          ? $('arrow-template').content.firstElementChild.cloneNode(true)
+          : el('span', 'thumbnail-outline');
+        detail.setAttribute('aria-hidden', 'true');
+        Object.assign(detail.style, {
           left: 100 * (left - x) / (x2 - x) + '%',
           top: 100 * (top - y) / (y2 - y) + '%',
           width: 100 * (right - left) / (x2 - x) + '%',
           height: 100 * (bottom - top) / (y2 - y) + '%'
         });
-        link.classList.add('index-link');
-        link.append(frame);
+        link.classList.add(item.arrowBox ? 'live-link' : 'index-link');
+        link.append(detail);
       } else {
         link.title = item.label;
       }
