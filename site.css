@@ -67,15 +67,18 @@ svg { width: 21px; height: 21px; stroke-width: 1.65; stroke: currentColor; fill:
 .retry-page { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 2 }
 .spot { display: block; position: absolute; border-radius: 5px; z-index: 1; cursor: pointer; min-height: min(5vw, 30px); outline-offset: 4px }
 .spot:not(.index-link, .live-link):focus-visible { outline: 2px solid #ec5e63; background: rgba(234,93,99,.09) }
+.index-link { container-type: inline-size }
 .index-link:focus-visible { outline: none }
-.thumbnail-outline {
+.thumbnail-shadow {
   position: absolute;
   pointer-events: none;
   border-radius: 3.333333% / 6.666667%;
-  box-shadow: inset 0 0 0 var(--index-stroke, 2px) #000;
-  visibility: hidden;
+  /* The shadow scales with the thumbnail, keeping the divider below it clear. */
+  box-shadow: 0 3px 8px -1px rgb(0 0 0 / 16%), 0 1px 3px rgb(0 0 0 / 5%);
+  box-shadow: 0 1.45cqw 3.6cqw -0.6cqw rgb(0 0 0 / 16%), 0 0.35cqw 1.1cqw rgb(0 0 0 / 5%);
+  opacity: 0;
 }
-.index-link:focus-visible .thumbnail-outline { visibility: visible }
+.index-link:focus-visible .thumbnail-shadow { opacity: 1 }
 .live-link { min-height: 0 }
 .live-link:focus-visible { outline: 2px solid #111; outline-offset: 0 }
 .link-arrow { position: absolute; pointer-events: none; stroke: none; fill: #000 }
@@ -127,7 +130,7 @@ dialog::backdrop { background: #000a }
   footer a:hover { color: #fff }
   #contents:hover, #chapters button:hover, footer button:hover, .tools > button:not(:disabled):hover { color: var(--accent) }
   .spot:not(.index-link, .live-link):hover { outline: 2px solid #fb756f; background: #ff716912 }
-  .index-link:hover .thumbnail-outline { visibility: visible }
+  .index-link:hover .thumbnail-shadow { opacity: 1 }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .live-link:hover .link-arrow { animation: arrow-nudge .64s cubic-bezier(.32, 0, .35, 1) }
@@ -179,6 +182,7 @@ dialog::backdrop { background: #000a }
   #projects button { padding-block: 9px }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .thumbnail-shadow { transition: opacity .18s ease-out }
   .top { transition: transform .16s ease-out }
   #drawer[open] { animation: enter .18s ease-out }
   @keyframes enter { from { transform: translateX(10%); opacity: .5 } }

@@ -170,11 +170,11 @@
       link.setAttribute('aria-label', item.label);
       const detailBox = item.imageBox || item.arrowBox;
       if (detailBox) {
-        // Align the moving icon or frame to the artwork inside a larger, fixed hit area.
+        // Align the icon or shadow to the artwork inside a larger, fixed hit area.
         const [left, top, right, bottom] = detailBox;
         const detail = item.arrowBox
           ? $('arrow-template').content.firstElementChild.cloneNode(true)
-          : el('span', 'thumbnail-outline');
+          : el('span', 'thumbnail-shadow');
         detail.setAttribute('aria-hidden', 'true');
         Object.assign(detail.style, {
           left: 100 * (left - x) / (x2 - x) + '%',
@@ -319,7 +319,6 @@
     v.x = dx >= 0 ? dx/2 : clamp(v.x, dx, 0);
     v.y = dy >= 0 ? dy/2 : clamp(v.y, dy, 0);
     slide.style.transform = 'translate3d(' + v.x + 'px,' + v.y + 'px,0) scale(' + v.z + ')';
-    slide.style.setProperty('--index-stroke', (2 / v.z) + 'px');
     $('ratio').textContent = Math.round(v.z * 100) + '%';
     $('out').disabled = v.z <= 1;
     $('in').disabled = v.z >= 8;
