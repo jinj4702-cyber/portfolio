@@ -66,7 +66,16 @@ svg { width: 21px; height: 21px; stroke-width: 1.65; stroke: currentColor; fill:
 .sheet img.ready { opacity: 1 }
 .retry-page { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 2 }
 .spot { display: block; position: absolute; border-radius: 5px; z-index: 1; cursor: pointer; min-height: min(5vw, 30px); outline-offset: 4px }
-.spot:focus-visible { outline: 2px solid #ec5e63; background: rgba(234,93,99,.09) }
+.spot:not(.index-link):focus-visible { outline: 2px solid #ec5e63; background: rgba(234,93,99,.09) }
+.index-link:focus-visible { outline: none }
+.thumbnail-outline {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 3.333333% / 6.666667%;
+  box-shadow: inset 0 0 0 var(--index-stroke, 2px) #000;
+  visibility: hidden;
+}
+.index-link:focus-visible .thumbnail-outline { visibility: visible }
 footer { gap: 10px; padding-block: 24px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem }
 footer button, footer a { display: inline-flex; align-items: center; min-height: 44px }
 footer button { color: #fff; font-weight: 600 }
@@ -111,7 +120,8 @@ dialog::backdrop { background: #000a }
   #magnifier:hover, #drawer [data-close]:hover { color: #fff }
   footer a:hover { color: #fff }
   #contents:hover, #chapters button:hover, footer button:hover, .tools > button:not(:disabled):hover { color: var(--accent) }
-  .spot:hover { outline: 2px solid #fb756f; background: #ff716912 }
+  .spot:not(.index-link):hover { outline: 2px solid #fb756f; background: #ff716912 }
+  .index-link:hover .thumbnail-outline { visibility: visible }
 }
 @media (max-width: 1160px) {
   :root { --bar: 60px }

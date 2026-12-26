@@ -20,7 +20,8 @@
 
   // The fragment stays in the browser. Only encrypted bytes cross the network.
   async function read(name) {
-    const response = await fetch('media/' + name, {
+    const version = name === 'catalog.bin' || name.startsWith('32-') ? '?v=4' : '';
+    const response = await fetch('media/' + name + version, {
       credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', redirect: 'error'
     });
     if (!response.ok) throw new Error('Resource unavailable');
@@ -167,7 +168,22 @@
       const link = el(item.to ? 'button' : 'a','spot');
       const [x,y,x2,y2] = item.box;
       link.setAttribute('aria-label', item.label);
-      link.title = item.label;
+      if (item.imageBox) {
+        // Keep the entire card clickable, but frame just the artwork.
+        const [left, top, right, bottom] = item.imageBox;
+        const frame = el('span', 'thumbnail-outline');
+        frame.setAttribute('aria-hidden', 'true');
+        Object.assign(frame.style, {
+          left: 100 * (left - x) / (x2 - x) + '%',
+          top: 100 * (top - y) / (y2 - y) + '%',
+          width: 100 * (right - left) / (x2 - x) + '%',
+          height: 100 * (bottom - top) / (y2 - y) + '%'
+        });
+        link.classList.add('index-link');
+        link.append(frame);
+      } else {
+        link.title = item.label;
+      }
       Object.assign(link.style, {
         left: x / 19.2 + '%', top: y / 10.8 + '%', width: (x2-x) / 19.2 + '%', height: (y2-y) / 10.8 + '%'
       });
@@ -300,6 +316,7 @@
     v.x = dx >= 0 ? dx/2 : clamp(v.x, dx, 0);
     v.y = dy >= 0 ? dy/2 : clamp(v.y, dy, 0);
     slide.style.transform = 'translate3d(' + v.x + 'px,' + v.y + 'px,0) scale(' + v.z + ')';
+    slide.style.setProperty('--index-stroke', (2 / v.z) + 'px');
     $('ratio').textContent = Math.round(v.z * 100) + '%';
     $('out').disabled = v.z <= 1;
     $('in').disabled = v.z >= 8;
