@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.1 16.1 5.2 5.2M7.5 10.5h6m-3-3v6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m-13 0 13-13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><rect x="7.5" y="9" width="9" height="6" rx=".5"/></symbol>
+  </svg>
+
+  <section id="gate" role="status" aria-live="polite">
+    <img src="icon.svg" alt="" width="40" height="40">
+    <h1 id="gate-title">Portfolio</h1>
+    <p id="gate-note"></p>
+    <button id="retry" hidden>다시 시도</button>
+    <noscript>포트폴리오를 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+  </section>
+
+  <div id="portfolio" hidden>
+    <header class="top">
+      <div class="bar">
+        <button id="home" class="signature" aria-label="표지로 이동">
+          <img src="icon.svg" alt="" width="23" height="23"><span id="owner"></span>
+        </button>
+        <nav id="quick" aria-label="프로젝트 바로가기"></nav>
+        <div class="actions">
+          <span class="count" id="count"><b>01</b><i>/</i><span>32</span></span>
+          <button id="magnifier" class="icon-button" aria-label="현재 페이지 확대" title="현재 페이지 확대" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#magnify"/></svg></button>
+          <button id="contents" aria-label="전체 목차" aria-haspopup="dialog" aria-controls="drawer"><svg aria-hidden="true"><use href="#grid"/></svg><span>목차</span></button>
+        </div>
+      </div>
+      <div class="rail" aria-hidden="true"><div id="progress"></div></div>
+    </header>
+    <main id="pages" aria-label="포트폴리오 본문"></main>
+    <footer>
+      <a id="mail"></a>
+      <button id="top">처음으로</button>
+    </footer>
+  </div>
+
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h2 id="drawer-title">목차</h2>
+      <button class="icon-button" aria-label="목차 닫기" data-close autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <nav id="chapters" aria-label="전체 목차">
+      <div id="intro"></div>
+      <div id="projects"></div>
+      <div id="contact"></div>
+    </nav>
+  </dialog>
+
+  <dialog id="viewer" aria-label="확대 보기">
+    <div class="view-head">
+      <b id="view-name"></b>
+      <span id="view-number" class="count"></span>
+      <button class="icon-button" data-close aria-label="확대 보기 닫기" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div id="stage" tabindex="0" aria-label="드래그하거나 두 손가락을 벌려 확대할 수 있습니다">
+      <div id="slide"><img id="large" draggable="false" alt=""><div id="view-links"></div></div>
+      <button id="retry-large" hidden>고화질로 다시 불러오기</button>
+    </div>
+    <div class="tools">
+      <button id="prev">이전</button>
+      <div class="zoom-tools">
+        <button class="icon-button" id="out" aria-label="축소"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+        <output id="ratio" aria-label="배율">100%</output>
+        <button class="icon-button" id="in" aria-label="확대"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        <button class="icon-button" id="reset" aria-label="화면에 맞추기" title="화면에 맞추기"><svg aria-hidden="true"><use href="#fit"/></svg></button>
+      </div>
+      <button id="next">다음</button>
+    </div>
+  </dialog>
+</body>
+</html>
